@@ -20,13 +20,21 @@ export default function Login({ navigation }) {
           password,
         }
       );
-      const decodedCookie = getUserInfo(response.headers['set-cookie']);
+      const token = (response.data && response.data.token)
+        || (response.headers['set-cookie'] && response.headers['set-cookie'][0]
+          ? response.headers['set-cookie'][0].split('=')[1] : null);
+      if (token) {
+        axios.defaults.headers.common.Authorization = `Bearer ${token}`;
+      }
+      const decodedCookie = getUserInfo(token);
       setUser({ isLoggedIn: true, ...decodedCookie });
       setErrMsg('');
       navigation.navigate('طرودي');
     } catch (error) {
-      if (error.response.status === 400) {
+      if (error.response && error.response.status === 400) {
         setErrMsg('كلمة المرور أو رقم الهاتف غير صحيح');
+      } else {
+        setErrMsg('حدث خطأ ما، حاول مرة أخرى');
       }
     }
   };

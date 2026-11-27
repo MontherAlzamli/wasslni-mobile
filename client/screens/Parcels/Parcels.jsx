@@ -12,7 +12,7 @@ export default function Parcels({ navigation }) {
   const getParcels = async () => {
     try {
       const response = await axios.get(
-        'https://wasslni.herokuapp.com/api/v1/parcels/'
+        'https://wasslni-api.onrender.com/api/v1/parcels/'
       );
       setParcels(response.data.data);
       setLoading(false);

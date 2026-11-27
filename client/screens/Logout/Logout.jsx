@@ -7,7 +7,7 @@ export default function Logout({ navigation }){
     const { setUser } = useContext(UserContext);
     const logOut = async()=>{
         try{
-            const response = await axios.get('https://wasslni.herokuapp.com/api/v1/auth/logout');
+            const response = await axios.get('https://wasslni-api.onrender.com/api/v1/auth/logout');
             setUser({});
             navigation.navigate('وصلني');
 

@@ -16,7 +16,7 @@ function ParcelDetails({ route, navigation }) {
   const getDetails = async () => {
     try {
       const response = await axios.get(
-        `https://wasslni.herokuapp.com/api/v1/parcels/${id}`
+        `https://wasslni-api.onrender.com/api/v1/parcels/${id}`
       );
 
       if (response.data.message === 'parcels uploaded successfully') {

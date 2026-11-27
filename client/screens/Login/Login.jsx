@@ -14,7 +14,7 @@ export default function Login({ navigation }) {
   const handleSubmit = async ({ phoneNumber, password }) => {
     try {
       const response = await axios.post(
-        'https://wasslni.herokuapp.com/api/v1/auth/login',
+        'https://wasslni-api.onrender.com/api/v1/auth/login',
         {
           phoneNumber: `+970${phoneNumber}`,
           password,

@@ -66,7 +66,7 @@ const AddParcel = ({ navigation }) => {
     setErrMsg('');
     try {
       const response = await axios.post(
-        'https://wasslni.herokuapp.com/api/v1/parcels/',
+        'https://wasslni-api.onrender.com/api/v1/parcels/',
         {
           name,
           phoneNumber: `+970${phoneNumber}`,
